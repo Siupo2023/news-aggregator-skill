@@ -1,0 +1,57 @@
+# News Aggregator 配置文件
+
+## Obsidian Vault 路径
+`~/Library/CloudStorage/GoogleDrive-fongsiupo2025@gmail.com/其他计算机/我的 Mac/Documents/7up-2025/`
+
+**子目录**: `新闻简报/`
+
+## 邮件配置
+
+**收件人**: sibylwly@qq.com
+
+**SMTP 配置** (QQ Mail):
+- Host: smtp.qq.com
+- Port: 587
+- 发件邮箱: [待填写]
+- 授权码: [待填写]
+
+## 快速命令
+
+### 仅保存到 Obsidian
+```bash
+cd ~/.claude/skills/news-aggregator
+python3 scripts/enhanced_briefing.py \
+    --profile general \
+    --obsidian "~/Library/CloudStorage/GoogleDrive-fongsiupo2025@gmail.com/其他计算机/我的 Mac/Documents/7up-2025/"
+```
+
+### 保存到 Obsidian + 发送邮件
+```bash
+cd ~/.claude/skills/news-aggregator
+python3 scripts/enhanced_briefing.py \
+    --profile general \
+    --obsidian "~/Library/CloudStorage/GoogleDrive-fongsiupo2025@gmail.com/其他计算机/我的 Mac/Documents/7up-2025/" \
+    --email \
+    --to sibylwly@qq.com
+```
+
+### 仅获取新闻（不保存）
+```bash
+cd ~/.openclaw/skills/news-aggregator-skill
+python3 scripts/daily_briefing.py --profile general
+```
+
+## 早报类型
+
+- `general` - 默认早报（综合）
+- `finance` - 财经专报
+- `tech` - 科技前沿
+- `ai_daily` - AI 深度
+
+## QQ 邮箱授权码获取步骤
+
+1. 登录 QQ Mail 网页版
+2. 设置 → 账户
+3. 开启 IMAP/SMTP 服务
+4. 生成授权码（16位）
+5. 保存授权码到本文件
